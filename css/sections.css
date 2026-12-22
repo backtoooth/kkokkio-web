@@ -18,29 +18,48 @@
   font-size: var(--fs-hero); font-weight: 700; letter-spacing: -0.02em;
   text-align: center;
 }
-.intro { animation: intro .9s var(--ease) both; animation-delay: calc(.15s + var(--i) * .13s); }
-@keyframes intro { from { opacity: 0; transform: translateY(40px); } }
+.intro { animation: blur-in var(--blur-time) var(--blur-ease) both; animation-delay: calc(.1s + var(--i) * .1s); }
+@keyframes blur-in { from { opacity: 0; transform: translateY(var(--blur-y)); filter: blur(var(--blur-size)); } }
 
-.slot { display: grid; justify-items: center; height: 1.25em; overflow: hidden; white-space: nowrap; }
-.slot span {
+/* 단어와 아이콘이 흐려지며 바뀌어요. 앞 단어가 먼저 흐려지고, 다음 단어가 뒤따라 또렷해져요 */
+.slot { display: grid; grid-template-rows: 100%; place-items: center; height: 1.25em; white-space: nowrap; }
+.slot span, .floater img {
   grid-area: 1 / 1;
-  opacity: 0; transform: translateY(105%);
-  transition: transform .55s var(--ease), opacity .3s linear;
+  opacity: 0; transform: translateY(var(--blur-y)); filter: blur(var(--blur-size));
+  transition-property: opacity, transform, filter;
+  transition-duration: calc(var(--blur-time) * .6);
+  transition-timing-function: var(--blur-ease);
 }
-.slot span.is-active { opacity: 1; transform: none; }
-.slot span.is-past { transform: translateY(-105%); }
+.slot span.is-active, .floater img.is-active {
+  opacity: 1; transform: none; filter: blur(0);
+  transition-duration: var(--blur-time);
+  transition-delay: .22s;
+}
+
+/* 첫 화면을 떠날 때 세 줄이 함께 흐려져요 */
+.resolve > * { transition: opacity var(--blur-time) var(--blur-ease), translate var(--blur-time) var(--blur-ease), filter var(--blur-time) var(--blur-ease); }
+.resolve.is-leaving > * { opacity: 0 !important; translate: 0 var(--blur-y); filter: blur(var(--blur-size)) !important; }
+
+/* 마지막 '뭐라도 해야지!' 강조: 앞 두 줄은 옅어지고, 글자가 커지면서 노란 줄이 그어져요 */
+.dimmable { transition: opacity var(--blur-time) var(--blur-ease); }
+.resolve.is-final .dimmable,
+.resolve.is-final [data-slot="when"] .is-active,
+.resolve.is-final [data-icons="when"] .is-active { opacity: .22; transition-delay: 0s; }
+.slot .is-final { position: relative; isolation: isolate; font-size: 1.36em; font-weight: 800; }
+.slot .is-final::before {
+  content: ""; position: absolute; z-index: -1;
+  inset: 56% -.14em .04em; border-radius: .12em;
+  background: var(--bg-brand-solid);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.slot .is-final.is-active::before { transform: none; transition: transform .8s var(--ease) .7s; }
 
 .floater {
   position: absolute; display: grid;
   width: clamp(64px, 9.2vw, 132px); aspect-ratio: 1;
 }
-.floater img {
-  grid-area: 1 / 1; width: 100%;
-  opacity: 0; transform: scale(.2) rotate(-30deg);
-  transition: opacity .2s linear, transform .55s var(--spring);
-  animation: bob 4s ease-in-out infinite;
-}
-.floater img.is-active { opacity: 1; transform: none; }
+.floater img { width: 100%; animation: bob 4s ease-in-out infinite; }
 .floater-when { right: calc(50% + 2.7em); top: -.45em; rotate: -10deg; }
 .floater-what { left: calc(50% + 4.7em); bottom: -.35em; rotate: 9deg; }
 .floater-what img { animation-delay: -2s; }

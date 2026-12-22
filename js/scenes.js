@@ -2,6 +2,7 @@
    [data-scene] 섹션마다 스크롤 진행도를 계산해서 CSS 변수로 넣어요.
    --e: 섹션이 화면에 들어오는 동안 0→1
    --p: 섹션이 화면에 고정된 동안 0→1
+   x: 고정이 끝나고 섹션이 위로 빠져나가는 동안 0→1 (JS에만 넘겨요)
    [data-at="p:0.4"] 요소는 진행도가 그 값을 넘으면 .on 이 붙어요. */
 (function () {
   const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -20,7 +21,7 @@
         const [key, val] = m.dataset.at.split(':');
         return { m, key, at: parseFloat(val), state: null };
       }),
-      e: -1, p: -1,
+      e: -1, p: -1, x: -1,
     }));
   }
 
@@ -30,15 +31,16 @@
       const r = s.el.getBoundingClientRect();
       const e = clamp((vh - r.top) / vh);
       const p = clamp(-r.top / Math.max(1, r.height - vh));
-      if (e === s.e && p === s.p) continue;
-      s.e = e; s.p = p;
+      const x = clamp((vh - r.bottom) / vh);
+      if (e === s.e && p === s.p && x === s.x) continue;
+      s.e = e; s.p = p; s.x = x;
       s.el.style.setProperty('--e', e.toFixed(4));
       s.el.style.setProperty('--p', p.toFixed(4));
       for (const k of s.marks) {
         const on = (k.key === 'e' ? e : p) >= k.at;
         if (on !== k.state) { k.state = on; k.m.classList.toggle('on', on); }
       }
-      for (const fn of KK.handlers[s.name] || []) fn(s.el, { e, p });
+      for (const fn of KK.handlers[s.name] || []) fn(s.el, { e, p, x });
     }
   }
 

@@ -25,8 +25,8 @@
 
   <main id="top">
 
-    <!-- 1. 다짐: 스크롤하면 단어가 바뀌어요 -->
-    <section class="scene s-resolve" data-scene="resolve" style="--len:460vh">
+    <!-- 1. 다짐: 첫 줄 3개가 먼저 바뀌고, 그다음 '…해야지'가 바뀌어요. 마지막 단어는 강조해요 -->
+    <section class="scene s-resolve" data-scene="resolve" style="--len:640vh">
       <div class="stage">
         <div class="glow" aria-hidden="true"></div>
         <h1 class="sr-only">새해부터는 일찍 일어나서 운동해야지</h1>
@@ -36,7 +36,7 @@
             <span>방학부터는</span>
             <span>내일부터는</span>
           </p>
-          <p class="resolve-fixed intro" style="--i:1">일찍 일어나서</p>
+          <p class="resolve-fixed intro" style="--i:1"><span class="dimmable">일찍 일어나서</span></p>
           <p class="slot intro" data-slot="what" style="--i:2">
             <span class="is-active">운동해야지</span>
             <span>러닝해야지</span>
@@ -47,7 +47,7 @@
             <span>독서해야지</span>
             <span>명상해야지</span>
             <span>요가해야지</span>
-            <span>뭐라도 해야지</span>
+            <span class="is-final">뭐라도 해야지!</span>
           </p>
 
           <div class="floater floater-when intro" data-icons="when" style="--i:3">
@@ -76,7 +76,7 @@
     <section class="scene s-reality" data-scene="reality" style="--len:340vh">
       <div class="stage">
         <div class="reality">
-          <p class="lead rise" data-at="e:0.55">현실은...</p>
+          <p class="lead rise" data-at="e:0.42">현실은...</p>
           <h2 class="impact stamp" data-at="p:0.6">작심삼일</h2>
           <div class="days" aria-hidden="true">
             <div class="day pop" data-at="p:0.06"><b>1</b><img class="mark" data-at="p:0.14" src="assets/emoji/check.webp" alt=""></div>

@@ -31,6 +31,12 @@
   --header-h: clamp(68px, 8.056vw, 116px);
   --gutter: clamp(20px, 12.153vw, 175px);
 
+  /* 흐려지며 바뀌는 글자: toss.im 제목 효과와 같은 값 */
+  --blur-ease: cubic-bezier(.37, .31, 0, 1);
+  --blur-time: 1s;
+  --blur-y: 24px;
+  --blur-size: 16px;
+
   --ease: cubic-bezier(.2, .8, .2, 1);
   --spring: cubic-bezier(.34, 1.56, .64, 1);
 }

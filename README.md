@@ -23,7 +23,7 @@ python3 -m http.server 8000
 | `css/base.css` | 공통 스타일, 헤더, 등장 효과 |
 | `css/sections.css` | 섹션별 스타일과 좁은 화면 대응 |
 | `js/scenes.js` | 스크롤 진행도를 계산하는 엔진 |
-| `js/slot-words.js` | 1번 섹션: 단어가 바뀌는 효과 |
+| `js/slot-words.js` | 1번 섹션: 단어가 흐려지며 바뀌는 효과 |
 | `js/sticky-phone.js` | 4번 섹션: 고정된 폰과 문장 |
 | `js/reveal.js` | 마지막 섹션 등장 효과 |
 | `js/app.js` | 부드러운 스크롤(Lenis) 시작 |
