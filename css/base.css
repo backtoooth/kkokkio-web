@@ -1,0 +1,64 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  color: var(--fg-neutral-default);
+  background: var(--bg-layer-default);
+  line-height: var(--lh);
+  word-break: keep-all;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.lead { font-size: var(--fs-lead); font-weight: 600; letter-spacing: -0.01em; }
+.question { font-size: var(--fs-question); font-weight: 700; letter-spacing: -0.015em; }
+.impact { font-size: var(--fs-impact); font-weight: 700; letter-spacing: -0.02em; }
+
+/* 헤더 */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  display: flex; align-items: center; justify-content: space-between;
+  pointer-events: none;
+}
+.site-header > * { pointer-events: auto; }
+.logo img { width: clamp(84px, 9.722vw, 140px); }
+.download-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px;
+  height: clamp(44px, 5vw, 72px);
+  padding: 0 clamp(18px, 2.2vw, 32px);
+  border-radius: var(--radius-full);
+  background: var(--bg-neutral-solid);
+  color: var(--fg-static-white);
+  font-size: var(--fs-button); font-weight: 700;
+  transition: transform .25s var(--ease), background-color .2s;
+}
+.download-btn:hover { transform: translateY(-2px); }
+.download-btn:active { transform: scale(.97); background: var(--bg-neutral-solid-pressed); }
+:focus-visible { outline: 3px solid var(--fg-neutral-default); outline-offset: 4px; border-radius: 8px; }
+
+/* 스크롤 장면: 섹션은 길고, 안의 stage가 화면에 고정돼요 */
+.scene { position: relative; height: var(--len, 300vh); }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+/* 등장 효과 공통. 스크롤 위치가 data-at 값을 넘으면 .on이 붙어요 */
+.rise { opacity: 0; transform: translateY(36px); transition: opacity .6s var(--ease) var(--d, 0s), transform .8s var(--ease) var(--d, 0s); }
+.rise.on { opacity: 1; transform: none; }
+.pop { opacity: 0; transform: scale(.3); transition: opacity .25s linear var(--d, 0s), transform .6s var(--spring) var(--d, 0s); }
+.pop.on { opacity: 1; transform: none; }
+
+@keyframes bob { 0%, 100% { translate: 0 -6px; } 50% { translate: 0 8px; } }
+
+.site-footer { position: absolute; inset: auto 0 0 0; padding: 0 var(--gutter) 28px; text-align: center; color: var(--fg-neutral-muted); font-size: 14px; }
+
+/* 동작 줄이기: 저절로 움직이는 효과와 전환을 꺼요. 스크롤에 따른 상태 변화는 그대로 보여요 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+}

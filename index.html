@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>꼬끼오 · 친구와 함께 일어나는 그룹 알람</title>
+  <meta name="claude:search" content="꼬끼오 그룹 알람 앱을 소개하는 한 페이지 홍보 사이트예요. 스크롤하면 단어가 바뀌고, 폰이 고정된 채 문장이 켜지고, 해가 뜨는 장면이 이어져요. 노란색 배경과 3D 아이콘을 쓴 스크롤 인터랙션 랜딩 페이지예요.">
+  <meta name="description" content="친구와 같은 시간에 일어나 같은 기상 미션을 하고 서로 인증하는 그룹 알람 앱, 꼬끼오">
+  <meta name="theme-color" content="#FFED76">
+  <link rel="icon" href="assets/img/kkokki-smile.png">
+  <link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="js/vendor/lenis.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+
+  <!-- 헤더: 로고와 '앱 다운로드' 버튼만 -->
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="꼬끼오 처음으로"><img src="assets/img/logo.svg" alt="꼬끼오" width="140" height="54"></a>
+    <!-- TODO: App Store 링크가 정해지면 href를 바꿔요 -->
+    <a class="download-btn" href="#download" data-store-link>앱 다운로드</a>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. 다짐: 스크롤하면 단어가 바뀌어요 -->
+    <section class="scene s-resolve" data-scene="resolve" style="--len:460vh">
+      <div class="stage">
+        <div class="glow" aria-hidden="true"></div>
+        <h1 class="sr-only">새해부터는 일찍 일어나서 운동해야지</h1>
+        <div class="resolve" aria-hidden="true">
+          <p class="slot intro" data-slot="when" style="--i:0">
+            <span class="is-active">새해부터는</span>
+            <span>방학부터는</span>
+            <span>내일부터는</span>
+          </p>
+          <p class="resolve-fixed intro" style="--i:1">일찍 일어나서</p>
+          <p class="slot intro" data-slot="what" style="--i:2">
+            <span class="is-active">운동해야지</span>
+            <span>러닝해야지</span>
+            <span>영어 공부해야지</span>
+            <span>자격증 준비해야지</span>
+            <span>주식 공부해야지</span>
+            <span>여유롭게 준비해야지</span>
+            <span>독서해야지</span>
+            <span>명상해야지</span>
+            <span>요가해야지</span>
+            <span>뭐라도 해야지</span>
+          </p>
+
+          <div class="floater floater-when intro" data-icons="when" style="--i:3">
+            <img class="is-active" src="assets/emoji/calendar.webp" alt="">
+            <img src="assets/emoji/sun.webp" alt="">
+            <img src="assets/emoji/alarm.webp" alt="">
+          </div>
+          <div class="floater floater-what intro" data-icons="what" style="--i:4">
+            <img class="is-active" src="assets/emoji/muscle.webp" alt="">
+            <img src="assets/emoji/shoe.webp" alt="">
+            <img src="assets/emoji/abc.webp" alt="">
+            <img src="assets/emoji/memo.webp" alt="">
+            <img src="assets/emoji/chart.webp" alt="">
+            <img src="assets/emoji/coffee.webp" alt="">
+            <img src="assets/emoji/books.webp" alt="">
+            <img src="assets/emoji/headphone.webp" alt="">
+            <img src="assets/emoji/lotus.webp" alt="">
+            <img src="assets/emoji/sparkles.webp" alt="">
+          </div>
+        </div>
+        <div class="scroll-hint" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- 2. 현실: 사흘 체크 뒤 나흘째에 멈추고, '작심삼일'이 찍혀요 -->
+    <section class="scene s-reality" data-scene="reality" style="--len:340vh">
+      <div class="stage">
+        <div class="reality">
+          <p class="lead rise" data-at="e:0.55">현실은...</p>
+          <h2 class="impact stamp" data-at="p:0.6">작심삼일</h2>
+          <div class="days" aria-hidden="true">
+            <div class="day pop" data-at="p:0.06"><b>1</b><img class="mark" data-at="p:0.14" src="assets/emoji/check.webp" alt=""></div>
+            <div class="day pop" data-at="p:0.2"><b>2</b><img class="mark" data-at="p:0.28" src="assets/emoji/check.webp" alt=""></div>
+            <div class="day pop" data-at="p:0.34"><b>3</b><img class="mark" data-at="p:0.42" src="assets/emoji/check.webp" alt=""></div>
+            <div class="day day-fail pop" data-at="p:0.48"><b>4</b><img class="mark" data-at="p:0.54" src="assets/emoji/sleeping.webp" alt=""><img class="zzz" data-at="p:0.54" src="assets/emoji/zzz.webp" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 해결 질문: 혼자 있던 자리에 친구들이 모여요 -->
+    <section class="scene s-friends" data-scene="friends" style="--len:300vh">
+      <div class="stage">
+        <div class="friends-copy">
+          <p class="lead rise" data-at="e:0.6">혼자서는 힘든데..</p>
+          <h2 class="question rise" data-at="p:0.4">친구와 함께라면?</h2>
+        </div>
+        <div class="circle" aria-hidden="true">
+          <div class="ring" data-at="p:0.4"></div>
+          <div class="me" data-at="p:0.4">
+            <img class="face face-alone" src="assets/emoji/weary.webp" alt="">
+            <img class="face face-together" src="assets/emoji/grin.webp" alt="">
+            <img class="me-zzz" src="assets/emoji/zzz.webp" alt="">
+          </div>
+          <div class="friend" data-at="p:0.46" style="--ang:-150deg"><img src="assets/emoji/smile.webp" alt=""></div>
+          <div class="friend" data-at="p:0.54" style="--ang:-40deg"><img src="assets/emoji/star.webp" alt=""></div>
+          <div class="friend" data-at="p:0.62" style="--ang:40deg"><img src="assets/emoji/hug.webp" alt=""></div>
+          <div class="friend" data-at="p:0.7" style="--ang:140deg"><img src="assets/emoji/yawn.webp" alt=""></div>
+          <img class="spark spark-1 pop" data-at="p:0.78" src="assets/emoji/sparkles.webp" alt="">
+          <img class="spark spark-2 pop" data-at="p:0.82" src="assets/emoji/wave.webp" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 이렇게 써요: 폰은 고정되고 문장마다 화면이 바뀌어요 -->
+    <section class="scene s-how" data-scene="how" data-step="0" style="--len:420vh">
+      <div class="stage">
+        <h2 class="how-lines">
+          <span class="how-line" data-line="0">친구와 같은 시간에 일어나</span>
+          <span class="how-line" data-line="1">같은 기상 미션을 하고</span>
+          <span class="how-line" data-line="2">서로 인증하자!</span>
+        </h2>
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="phone-island" aria-hidden="true"></div>
+            <!-- TODO: 앱 화면을 받으면 각 .phone-screen 안에 <img>를 넣어요 -->
+            <div class="phone-screen" data-screen="0"><span>앱 화면 1</span></div>
+            <div class="phone-screen" data-screen="1"><span>앱 화면 2</span></div>
+            <div class="phone-screen" data-screen="2"><span>앱 화면 3</span></div>
+          </div>
+          <div class="how-icons" aria-hidden="true">
+            <img class="hi hi-l1" data-for="0" src="assets/emoji/alarm.webp" alt="">
+            <img class="hi hi-r1" data-for="0" src="assets/emoji/bell.webp" alt="">
+            <img class="hi hi-l1" data-for="1" src="assets/emoji/toothbrush.webp" alt="">
+            <img class="hi hi-l2" data-for="1" src="assets/emoji/bed.webp" alt="">
+            <img class="hi hi-r1" data-for="1" src="assets/emoji/water.webp" alt="">
+            <img class="hi hi-r2" data-for="1" src="assets/emoji/droplet.webp" alt="">
+            <img class="hi hi-l1" data-for="2" src="assets/emoji/camera.webp" alt="">
+            <img class="hi hi-r1" data-for="2" src="assets/emoji/check.webp" alt="">
+            <img class="hi hi-r2" data-for="2" src="assets/emoji/party.webp" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 달라진 하루: 해가 뜨고, 하루가 길어지고, 채워져요 -->
+    <section class="scene s-day" data-scene="day" style="--len:360vh">
+      <div class="stage">
+        <p class="lead day-title rise" data-at="e:0.65">아침 시간을 활용해서</p>
+        <div class="sky" aria-hidden="true">
+          <div class="sun"><img src="assets/emoji/sun.webp" alt=""></div>
+        </div>
+        <div class="day-rows">
+          <div class="day-row" data-at="p:0.18">
+            <span class="lead more">더</span>
+            <div class="day-fill day-bar" aria-hidden="true"><i></i><img src="assets/emoji/alarm.webp" alt=""></div>
+            <span class="lead what">길어진 하루</span>
+          </div>
+          <div class="day-row" data-at="p:0.5">
+            <span class="lead more">더</span>
+            <div class="day-fill day-chips" aria-hidden="true">
+              <span class="pop" data-at="p:0.56"><img src="assets/emoji/shoe.webp" alt=""></span>
+              <span class="pop" data-at="p:0.63"><img src="assets/emoji/books.webp" alt=""></span>
+              <span class="pop" data-at="p:0.7"><img src="assets/emoji/coffee.webp" alt=""></span>
+              <span class="pop" data-at="p:0.77"><img src="assets/emoji/lotus.webp" alt=""></span>
+              <span class="pop" data-at="p:0.84"><img src="assets/emoji/trophy.webp" alt=""></span>
+            </div>
+            <span class="lead what">보람찬 하루</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 마지막 -->
+    <section class="s-final" id="download">
+      <div class="final-glow" aria-hidden="true"></div>
+      <div class="final-inner">
+        <img class="final-kkokki reveal pop" src="assets/img/kkokki-smile.png" alt="웃고 있는 꼬끼" width="395" height="395">
+        <h2 class="lead final-title">
+          <span class="reveal rise">지금 바로</span>
+          <span class="reveal rise" style="--d:.12s">친구와 함께해보라꼬!<img class="inline-emoji" src="assets/emoji/fire.webp" alt="🔥"></span>
+        </h2>
+        <!-- TODO: App Store 링크가 정해지면 href를 바꿔요 -->
+        <a class="store-badge reveal rise" style="--d:.28s" href="#" data-store-link><img src="assets/img/app-store-badge.png" alt="App Store에서 다운로드" width="200" height="61"></a>
+        <img class="final-deco final-deco-l reveal pop" style="--d:.4s" src="assets/emoji/party.webp" alt="">
+        <img class="final-deco final-deco-r reveal pop" style="--d:.5s" src="assets/emoji/alarm.webp" alt="">
+      </div>
+    <footer class="site-footer">
+      <!-- TODO: 피드백 구글 폼 링크가 정해지면 여기에 넣어요 (결정 D-61) -->
+      <small>© 꼬끼오</small>
+    </footer>
+    </section>
+  </main>
+
+
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/scenes.js" defer></script>
+  <script src="js/slot-words.js" defer></script>
+  <script src="js/sticky-phone.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+/* 꼬끼오 디자인 시스템 Semantic 토큰 (Light). 값의 원본: Kkokkio_design_system/DESIGN.md */
+:root {
+  --fg-neutral-default: #111111;
+  --fg-neutral-muted: #6B6B6B;
+  --fg-brand-default: #554C0E;
+  --fg-static-white: #FFFFFF;
+  --bg-layer-basement: #F5F5F5;
+  --bg-layer-default: #FFFFFF;
+  --bg-neutral-solid: #111111;
+  --bg-neutral-solid-pressed: #3F3F3F;
+  --bg-neutral-weak: #ECECEC;
+  --bg-brand-solid: #FFED76;
+  --bg-brand-solid-pressed: #F5E054;
+  --bg-brand-weak: #FFFBE4;
+  --stroke-neutral-subtle: #E8E8E8;
+
+  --radius-r3: 14px;
+  --radius-r4: 16px;
+  --radius-r5: 20px;
+  --radius-r6: 28px;
+  --radius-full: 9999px;
+
+  /* 웹 글자 크기: Figma 웹 카피 프레임(1440 기준) 값을 화면 폭에 맞춰 줄여요 */
+  --fs-hero: clamp(34px, 4.833vw, 69.6px);    /* 69.6 Bold */
+  --fs-lead: clamp(26px, 3.786vw, 54.52px);   /* 54.52 SemiBold */
+  --fs-question: clamp(30px, 4.444vw, 64px);  /* 64 Bold */
+  --fs-impact: clamp(46px, 6.197vw, 89.24px); /* 89.24 Bold */
+  --fs-button: clamp(15px, 1.667vw, 24px);    /* 24 Bold */
+  --lh: 1.25;
+
+  --header-h: clamp(68px, 8.056vw, 116px);
+  --gutter: clamp(20px, 12.153vw, 175px);
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
