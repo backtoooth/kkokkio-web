@@ -2,14 +2,14 @@
    스크롤은 시작만 시키고, 그다음은 시간에 따라 움직여요. 시작 시점은 slot-words.js가 정해요
    참고한 구성: codepen.io/jh3y/pen/MYgaaem */
 (function () {
-  const HOLD = 0.6;      // 첫 단어를 보여주며 기다리는 시간(초)
-  const ROLL = 3;        // 굴러가는 시간(초). 숫자가 클수록 천천히 굴러가요
+  const HOLD = 0.6; // 첫 단어를 보여주며 기다리는 시간(초)
+  const ROLL = 3; // 굴러가는 시간(초). 숫자가 클수록 천천히 굴러가요
   const SPEED_UP = 0.15; // 전체 시간 중 빨라지는 구간의 비율
   const SLOW_DOWN = 0.5; // 전체 시간 중 느려지는 구간의 비율
-  const FOCUS = 0.6;     // 가운데를 지나는 단어의 진하기 (1이면 검은색)
-  const NEAR = 0.3;      // 바로 위아래 단어의 진하기
-  const REACH_DOWN = 4;  // 아래로 몇 칸까지 보일지
-  const REACH_UP = 3;    // 위로 몇 칸까지 보일지. 헤더와 겹치지 않게 해요
+  const FOCUS = 0.6; // 가운데를 지나는 단어의 진하기 (1이면 검은색)
+  const NEAR = 0.3; // 바로 위아래 단어의 진하기
+  const REACH_DOWN = 4; // 아래로 몇 칸까지 보일지
+  const REACH_UP = 3; // 위로 몇 칸까지 보일지. 헤더와 겹치지 않게 해요
   const REACH_UP_NARROW = 2; // 좁은 화면에서는 바로 위에 앞 문장이 있어서 더 짧아요
   /* 시각 보정(글자 크기의 배수): '일'은 둥근 ㅇ만 왼쪽 선에 닿아서, 끝을 똑같이 맞추면 안으로 들어가 보여요
      그래서 '일찍'이 '내일'보다 이만큼 왼쪽으로 나가요. 숫자가 클수록 더 나가요 */
@@ -18,9 +18,9 @@
   // 서서히 빨라졌다가, 길게 느려지며 멈춰요
   const V = 1 / (1 - SPEED_UP / 2 - SLOW_DOWN / 2);
   const ease = (t) => {
-    if (t < SPEED_UP) return V * t * t / (2 * SPEED_UP);
+    if (t < SPEED_UP) return (V * t * t) / (2 * SPEED_UP);
     if (t < 1 - SLOW_DOWN) return V * (t - SPEED_UP / 2);
-    return 1 - V * (1 - t) ** 2 / (2 * SLOW_DOWN);
+    return 1 - (V * (1 - t) ** 2) / (2 * SLOW_DOWN);
   };
 
   KK.wordRoll = function (box) {
@@ -60,7 +60,9 @@
         const d = Math.abs(i - pos);
         const reach = i < pos ? up : REACH_DOWN;
         w.style.setProperty('--row', (i - pos).toFixed(3));
-        w.style.opacity = (d < 1 ? FOCUS + (NEAR - FOCUS) * d : Math.max(0, NEAR * (1 - (d - 1) / (reach - 1)))).toFixed(3);
+        w.style.opacity = (
+          d < 1 ? FOCUS + (NEAR - FOCUS) * d : Math.max(0, NEAR * (1 - (d - 1) / (reach - 1)))
+        ).toFixed(3);
       });
     }
     function set(next) {
@@ -71,11 +73,30 @@
     place(0);
 
     return {
-      get rolling() { return state === 'rolling'; },
-      get done() { return state === 'done'; },
-      start() { if (state !== 'off') return; if (reduce) { this.finish(); return; } time = 0; place(0); set('rolling'); },
-      finish() { if (state === 'done') return; place(end); set('done'); },
-      reset() { if (state !== 'off') set('off'); },
+      get rolling() {
+        return state === 'rolling';
+      },
+      get done() {
+        return state === 'done';
+      },
+      start() {
+        if (state !== 'off') return;
+        if (reduce) {
+          this.finish();
+          return;
+        }
+        time = 0;
+        place(0);
+        set('rolling');
+      },
+      finish() {
+        if (state === 'done') return;
+        place(end);
+        set('done');
+      },
+      reset() {
+        if (state !== 'off') set('off');
+      },
       tick(dt) {
         time += dt;
         const t = Math.min(1, Math.max(0, (time - HOLD) / ROLL));

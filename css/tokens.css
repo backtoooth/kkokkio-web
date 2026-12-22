@@ -1,18 +1,18 @@
 /* 꼬끼오 디자인 시스템 Semantic 토큰 (Light). 값의 원본: Kkokkio_design_system/DESIGN.md */
 :root {
   --fg-neutral-default: #111111;
-  --fg-neutral-muted: #6B6B6B;
-  --fg-brand-default: #554C0E;
-  --fg-static-white: #FFFFFF;
-  --bg-layer-basement: #F5F5F5;
-  --bg-layer-default: #FFFFFF;
+  --fg-neutral-muted: #6b6b6b;
+  --fg-brand-default: #554c0e;
+  --fg-static-white: #ffffff;
+  --bg-layer-basement: #f5f5f5;
+  --bg-layer-default: #ffffff;
   --bg-neutral-solid: #111111;
-  --bg-neutral-solid-pressed: #3F3F3F;
-  --bg-neutral-weak: #ECECEC;
-  --bg-brand-solid: #FFED76;
-  --bg-brand-solid-pressed: #F5E054;
-  --bg-brand-weak: #FFFBE4;
-  --stroke-neutral-subtle: #E8E8E8;
+  --bg-neutral-solid-pressed: #3f3f3f;
+  --bg-neutral-weak: #ececec;
+  --bg-brand-solid: #ffed76;
+  --bg-brand-solid-pressed: #f5e054;
+  --bg-brand-weak: #fffbe4;
+  --stroke-neutral-subtle: #e8e8e8;
 
   --radius-r3: 14px;
   --radius-r4: 16px;
@@ -21,22 +21,22 @@
   --radius-full: 9999px;
 
   /* 웹 글자 크기: Figma 웹 카피 프레임(1440 기준) 값을 화면 폭에 맞춰 줄여요 */
-  --fs-hero: clamp(28px, 3.85vw, 55px);       /* Figma는 69.6 Bold. 커 보여서 줄였어요 */
-  --fs-lead: clamp(26px, 3.786vw, 54.52px);   /* 54.52 SemiBold */
-  --fs-question: clamp(30px, 4.444vw, 64px);  /* 64 Bold */
+  --fs-hero: clamp(28px, 3.85vw, 55px); /* Figma는 69.6 Bold. 커 보여서 줄였어요 */
+  --fs-lead: clamp(26px, 3.786vw, 54.52px); /* 54.52 SemiBold */
+  --fs-question: clamp(30px, 4.444vw, 64px); /* 64 Bold */
   --fs-impact: clamp(46px, 6.197vw, 89.24px); /* 89.24 Bold */
-  --fs-button: clamp(14px, 1.18vw, 17px);     /* Figma는 24 Bold. 버튼이 커 보여서 줄였어요 */
+  --fs-button: clamp(14px, 1.18vw, 17px); /* Figma는 24 Bold. 버튼이 커 보여서 줄였어요 */
   --lh: 1.25;
 
   --header-h: clamp(68px, 8.056vw, 116px);
   --gutter: clamp(20px, 12.153vw, 175px);
 
   /* 흐려지며 바뀌는 글자: toss.im 제목 효과와 같은 값 */
-  --blur-ease: cubic-bezier(.37, .31, 0, 1);
+  --blur-ease: cubic-bezier(0.37, 0.31, 0, 1);
   --blur-time: 1s;
   --blur-y: 24px;
   --blur-size: 16px;
 
-  --ease: cubic-bezier(.2, .8, .2, 1);
-  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }

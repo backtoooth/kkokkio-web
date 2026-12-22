@@ -8,11 +8,15 @@
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const KK = (window.KK = {
     handlers: {},
-    on(name, fn) { (this.handlers[name] ||= []).push(fn); },
+    on(name, fn) {
+      (this.handlers[name] ||= []).push(fn);
+    },
     update,
     /* 휠이 갈 수 있는 가장 먼 위치. 장면을 다 보여주기 전에 다음으로 넘어가지 않게 섹션들이 등록하고 app.js가 써요 */
     limits: [],
-    wheelLimit() { return Math.min(Infinity, ...this.limits.map((f) => f())); },
+    wheelLimit() {
+      return Math.min(Infinity, ...this.limits.map((f) => f()));
+    },
   });
   let scenes = [];
 
@@ -24,7 +28,9 @@
         const [key, val] = m.dataset.at.split(':');
         return { m, key, at: parseFloat(val), state: null };
       }),
-      e: -1, p: -1, x: -1,
+      e: -1,
+      p: -1,
+      x: -1,
     }));
   }
 
@@ -36,17 +42,25 @@
       const p = clamp(-r.top / Math.max(1, r.height - vh));
       const x = clamp((vh - r.bottom) / vh);
       if (e === s.e && p === s.p && x === s.x) continue;
-      s.e = e; s.p = p; s.x = x;
+      s.e = e;
+      s.p = p;
+      s.x = x;
       s.el.style.setProperty('--e', e.toFixed(4));
       s.el.style.setProperty('--p', p.toFixed(4));
       for (const k of s.marks) {
         const on = (k.key === 'e' ? e : p) >= k.at;
-        if (on !== k.state) { k.state = on; k.m.classList.toggle('on', on); }
+        if (on !== k.state) {
+          k.state = on;
+          k.m.classList.toggle('on', on);
+        }
       }
       for (const fn of KK.handlers[s.name] || []) fn(s.el, { e, p, x });
     }
   }
 
-  KK.start = function () { collect(); update(); };
+  KK.start = function () {
+    collect();
+    update();
+  };
   window.addEventListener('resize', update);
 })();

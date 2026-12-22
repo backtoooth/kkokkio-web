@@ -17,7 +17,10 @@
       },
     });
     lenis.on('scroll', KK.update);
-    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    const raf = (t) => {
+      lenis.raf(t);
+      requestAnimationFrame(raf);
+    };
     requestAnimationFrame(raf);
   } else {
     window.addEventListener('scroll', () => requestAnimationFrame(KK.update), { passive: true });

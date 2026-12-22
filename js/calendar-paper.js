@@ -4,7 +4,7 @@
    WebGL을 쓸 수 없으면 null을 돌려주고, 이때는 그림이 그대로 보여요 */
 window.KK = window.KK || {};
 KK.calendarPaper = function (cal, imgs) {
-  const M = [0.90904, -0.40946, 0.07737, 0.4093, 0.8425, -0.35023, 0.07822, 0.35004, 0.93346];                       // 일력이 놓인 각도 (cal.py의 root 행렬, 세로 줄 순서)
+  const M = [0.90904, -0.40946, 0.07737, 0.4093, 0.8425, -0.35023, 0.07822, 0.35004, 0.93346]; // 일력이 놓인 각도 (cal.py의 root 행렬, 세로 줄 순서)
   const JAG = [63, 70, 61, 69, 62, 71, 62, 70, 62, 68]; // 찢긴 선의 높이 (cal.py의 J1)
   const JAGX = [-20, 10, 39, 76, 115, 151, 193, 229, 266, 300];
 
@@ -72,30 +72,65 @@ void main() {
   canvas.className = 'cal-paper';
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl) return null;
-  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const sh = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  };
   const prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); return null; }
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    console.warn(gl.getProgramInfoLog(prog));
+    return null;
+  }
   gl.useProgram(prog);
   const U = (n) => gl.getUniformLocation(prog, n);
   const u = {};
-  ['uM', 'uR', 'uT', 'uBox', 'uTime', 'uWind', 'uLift', 'uRip', 'uDrop', 'uTorn', 'uShadow', 'uAlpha', 'uJ', 'uJx'].forEach((n) => { u[n] = U(n); });
+  [
+    'uM',
+    'uR',
+    'uT',
+    'uBox',
+    'uTime',
+    'uWind',
+    'uLift',
+    'uRip',
+    'uDrop',
+    'uTorn',
+    'uShadow',
+    'uAlpha',
+    'uJ',
+    'uJx',
+  ].forEach((n) => {
+    u[n] = U(n);
+  });
 
   // 그물: 종이보다 조금 넓게 만들어서 가장자리 두께까지 담아요
-  const NX = 18, NY = 34, pts = [], idx = [];
-  for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) pts.push(-32 + 344 * i / NX, 14 + 384 * j / NY);
-  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const k = j * (NX + 1) + i; idx.push(k, k + 1, k + NX + 1, k + 1, k + NX + 2, k + NX + 1); }
+  const NX = 18,
+    NY = 34,
+    pts = [],
+    idx = [];
+  for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) pts.push(-32 + (344 * i) / NX, 14 + (384 * j) / NY);
+  for (let j = 0; j < NY; j++)
+    for (let i = 0; i < NX; i++) {
+      const k = j * (NX + 1) + i;
+      idx.push(k, k + 1, k + NX + 1, k + 1, k + NX + 2, k + NX + 1);
+    }
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'a');
-  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.uniformMatrix3fv(u.uM, false, M);
-  gl.uniform1fv(u.uJ, JAG); gl.uniform1fv(u.uJx, JAGX);
+  gl.uniform1fv(u.uJ, JAG);
+  gl.uniform1fv(u.uJx, JAGX);
 
   let tex;
   try {
@@ -109,25 +144,32 @@ void main() {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       return t;
     });
-  } catch (e) { return null; } // 파일을 직접 열면 브라우저가 그림 읽기를 막아요
+  } catch (e) {
+    return null;
+  } // 파일을 직접 열면 브라우저가 그림 읽기를 막아요
 
   // 캔버스는 일력에서 화면 오른쪽 아래 끝까지 덮어요. 찢긴 종이가 그쪽으로 날아가요
-  let box = [0, 0, 1, 1], em = 12;
+  let box = [0, 0, 1, 1],
+    em = 12;
   function resize() {
     const stage = cal.offsetParent;
     em = parseFloat(getComputedStyle(cal).fontSize);
-    const l = -16, t = -10;
-    const w = Math.max(46, (stage.offsetWidth - cal.offsetLeft) / em + 4) - l, h = Math.max(52, (stage.offsetHeight - cal.offsetTop) / em + 4) - t;
+    const l = -16,
+      t = -10;
+    const w = Math.max(46, (stage.offsetWidth - cal.offsetLeft) / em + 4) - l,
+      h = Math.max(52, (stage.offsetHeight - cal.offsetTop) / em + 4) - t;
     box = [l, t, w, h];
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(w * em * dpr); canvas.height = Math.round(h * em * dpr);
+    canvas.width = Math.round(w * em * dpr);
+    canvas.height = Math.round(h * em * dpr);
     canvas.style.cssText = `left:${l}em;top:${t}em;width:${w}em;height:${h}em`;
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform4fv(u.uBox, box);
   }
   resize();
 
-  const rot = (x, y, z) => { // 화면 기준 회전 (세로 줄 순서)
+  const rot = (x, y, z) => {
+    // 화면 기준 회전 (세로 줄 순서)
     const [a, b, c, d, e, f] = [Math.cos(x), Math.sin(x), Math.cos(y), Math.sin(y), Math.cos(z), Math.sin(z)];
     return [c * e, c * f, -d, b * d * e - a * f, b * d * f + a * e, b * c, a * d * e + b * f, a * d * f - b * e, a * c];
   };
@@ -135,24 +177,42 @@ void main() {
 
   /* sheets: 아래 장부터 [{ day: 0~2번 그림, wind, lift, rip, rot:[x,y,z], move:[x,y,z], torn, alpha }] */
   function draw(time, sheets) {
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(u.uTime, time);
     for (const s of sheets) {
-      gl.uniform1f(u.uWind, s.wind || 0); gl.uniform1f(u.uLift, s.lift || 0); gl.uniform1f(u.uRip, s.rip || 0);
-      gl.uniform1f(u.uTorn, s.torn ? 1 : 0); gl.uniform1f(u.uAlpha, s.alpha ?? 1);
+      gl.uniform1f(u.uWind, s.wind || 0);
+      gl.uniform1f(u.uLift, s.lift || 0);
+      gl.uniform1f(u.uRip, s.rip || 0);
+      gl.uniform1f(u.uTorn, s.torn ? 1 : 0);
+      gl.uniform1f(u.uAlpha, s.alpha ?? 1);
       const up = (s.wind || 0) + (s.lift || 0);
-      if (up > 0.01 && !(s.fall > 0.33)) { // 들린 종이가 아래 장에 드리우는 그림자
+      if (up > 0.01 && !(s.fall > 0.33)) {
+        // 들린 종이가 아래 장에 드리우는 그림자
         gl.disable(gl.DEPTH_TEST);
         gl.uniform1f(u.uShadow, Math.min(0.24, up * 0.42) * (1 - Math.min(1, 3 * (s.fall || 0))));
-        gl.uniform1f(u.uDrop, 0); gl.uniformMatrix3fv(u.uR, false, ONE); gl.uniform3f(u.uT, 0.05 * up, 0, -0.1 * up);
+        gl.uniform1f(u.uDrop, 0);
+        gl.uniformMatrix3fv(u.uR, false, ONE);
+        gl.uniform3f(u.uT, 0.05 * up, 0, -0.1 * up);
         gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
       }
-      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.clear(gl.DEPTH_BUFFER_BIT);
-      gl.uniform1f(u.uShadow, 0); gl.uniform1f(u.uDrop, 1);
-      gl.uniformMatrix3fv(u.uR, false, s.rot ? rot(...s.rot) : ONE); gl.uniform3fv(u.uT, s.move || [0, 0, 0]);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.uniform1f(u.uShadow, 0);
+      gl.uniform1f(u.uDrop, 1);
+      gl.uniformMatrix3fv(u.uR, false, s.rot ? rot(...s.rot) : ONE);
+      gl.uniform3fv(u.uT, s.move || [0, 0, 0]);
       gl.bindTexture(gl.TEXTURE_2D, tex[s.day]);
       gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
     }
   }
-  return { canvas, draw, resize, get em() { return em; } };
+  return {
+    canvas,
+    draw,
+    resize,
+    get em() {
+      return em;
+    },
+  };
 };
