@@ -10,6 +10,9 @@
     handlers: {},
     on(name, fn) { (this.handlers[name] ||= []).push(fn); },
     update,
+    /* 휠이 갈 수 있는 가장 먼 위치. 장면을 다 보여주기 전에 다음으로 넘어가지 않게 섹션들이 등록하고 app.js가 써요 */
+    limits: [],
+    wheelLimit() { return Math.min(Infinity, ...this.limits.map((f) => f())); },
   });
   let scenes = [];
 
