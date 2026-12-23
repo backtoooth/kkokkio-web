@@ -48,7 +48,7 @@ python3 -m http.server 8000
 | 문구와 화면 구성 | Figma Kkokkio 파일의 Web 페이지, node 2390:13911 |
 | 방향과 결정 | `Kkokkio_design_system` 저장소의 `docs/promotion.md` 6.1 |
 | 색과 둥글기 | `Kkokkio_design_system` 저장소의 `DESIGN.md` |
-| 폰 속 꼬끼 움직임 | `kkokkio_motion` 저장소의 `home-mascot`, `home-success-mascot`, `day-flow/prototype-v7` |
+| 폰 속 꼬끼 움직임 | `kkokkio_motion` 저장소의 [ui/day-flow/prototype](https://github.com/backtoooth/kkokkio_motion/tree/main/ui/day-flow/prototype). 꼬끼 엔진은 정리 전 커밋의 [home-mascot](https://github.com/backtoooth/kkokkio_motion/blob/9deca94/home-mascot/src/mascot.js), [home-success-mascot](https://github.com/backtoooth/kkokkio_motion/blob/9deca94/home-success-mascot/src/success-mascot.js) |
 
 문구·색·움직임 값을 바꿀 때는 원본도 함께 맞춰야 해서, 디자이너에게 먼저 알려주세요.
 

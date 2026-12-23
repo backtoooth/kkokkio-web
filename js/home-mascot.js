@@ -1,5 +1,5 @@
 /* 4번 폰 속 홈 화면의 꼬끼: 숨쉬기·깜빡임·두리번, 커서 따라 보기, 탭 점프, 길게 누르기, 연타.
-   움직임 엔진과 값은 모션 저장소 home-mascot/src/mascot.js 그대로예요. 값을 바꿀 때는 원본부터 고쳐요 */
+   움직임 엔진과 값은 모션 저장소 커밋 9deca94의 home-mascot/src/mascot.js 그대로예요. 원본 폴더는 지워져서 이제 이 파일을 고쳐요 */
 (function () {
   const MASCOT_CONFIG = {
     pivots: { body: [36, 99], comb: [34, 24.5], wattle: [28.8, 68.3], eyeY: 52.2, beak: [29.2, 61.6], eyeCenter: [28.7, 52.2], armL: [18.6, 83], armR: [51.8, 84] },
@@ -17,7 +17,7 @@
     dizzy:   { taps: 4, window: 1.4, duration: 1.1, deg: 8, hz: 6 },
     react:   { happy: 0.7, blushDecay: 1.2, talk: 0.6 },
     reducedMotion: { idle: 0, hopScale: 0.35 },
-    lines: { // 대사는 day-flow/prototype-v7의 최신 홈 대사. *굵게*
+    lines: { // 대사는 ui/day-flow/prototype의 최신 홈 대사. *굵게*
       idle: { a: '다음 알람까지', b: '*6분* 남았다꼬!' },
       tap: [
         { a: '히히', b: '*간지럽다꼬!*' },

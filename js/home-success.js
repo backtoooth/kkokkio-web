@@ -1,5 +1,5 @@
 /* 4번 폰 속 미션 성공 팝업과 인증 완료 홈: 색종이, 꼬끼의 축하 춤, 천천히 움직이는 배경 빛.
-   움직임 엔진과 값은 모션 저장소 home-success-mascot/src/success-mascot.js, 색종이는 day-flow/prototype-v7 그대로예요 */
+   움직임 엔진과 값은 모션 저장소 커밋 9deca94의 home-success-mascot/src/success-mascot.js, 색종이는 ui/day-flow/prototype 그대로예요 */
 (function () {
   const SUCCESS_MASCOT_CONFIG = {
     pivots: { body: [36, 99], comb: [34, 24.5], wattle: [29.2, 67.9], beak: [27.5, 62], eyeY: 52, eyeCenter: [29, 52],
@@ -18,7 +18,7 @@
     dizzy:  { taps: 4, window: 1.4, duration: 1.1, deg: 8, hz: 6, flail: 28 },
     react:  { blushDecay: 1.2, talk: 0.6 },
     reducedMotion: { idle: 0, hopScale: 0.35 },
-    lines: { // 대사는 day-flow/prototype-v7의 최신 성공 대사. *굵게*
+    lines: { // 대사는 ui/day-flow/prototype의 최신 성공 대사. *굵게*
       idle: { a: '*5일 연속 성공!*', b: '정말 대단하다꼬!' },
       tap: [
         { a: '*최고라꼬!*', b: '내일도 일어나자꼬' },
